@@ -1,0 +1,19 @@
+.hero {
+  background-color: rgb(189, 182, 182);
+  height: 100dvh;
+}
+
+.hero-content {
+  padding: 26px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    list-style-type: none;
+  }
+}

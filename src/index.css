@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Signika:wght@300..700&display=swap");
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0b0c0e;
+  --dark-gray: #3c3d3e;
+  --light-gray: #c7d0d9;
+  --white: #f4f7fa;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+button {
+  font-family: "Signika", sans-serif;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+/* Utility Classes */
+
+.flex {
+  display: flex;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+.flex-col {
+  flex-direction: column;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.gap {
+  gap: var(--gap);
+}
+
+/* Presets */
+.gap-4 {
+  --gap: 4px;
+}
+.gap-8 {
+  --gap: 8px;
+}
+.gap-16 {
+  --gap: 16px;
+}
+.gap-24 {
+  --gap: 24px;
+}
+.gap-32 {
+  --gap: 32px;
+}
