@@ -5,6 +5,7 @@
 *::before {
   margin: 0;
   padding: 0;
+  /* outline: 1px solid pink; */
 }
 
 :root {
@@ -23,7 +24,9 @@ h4,
 h5,
 h6,
 p,
-button {
+button,
+span,
+li {
   font-family: "Signika", sans-serif;
   margin-block-start: 0;
   margin-block-end: 0;
@@ -69,4 +72,32 @@ button {
 }
 .gap-32 {
   --gap: 32px;
+}
+
+.gap-48 {
+  --gap: 48px;
+}
+
+.gap-72 {
+  --gap: 72px;
+}
+
+/* paddings */
+
+.pl-16 {
+  padding-left: 16px;
+}
+
+.pt-16 {
+  padding-top: 16px;
+}
+
+.pb-16 {
+  padding-bottom: 16px;
+}
+
+/* borders */
+
+.border-b-2 {
+  border-bottom: 2px solid black;
 }

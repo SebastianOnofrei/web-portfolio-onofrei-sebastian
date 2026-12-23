@@ -1,0 +1,25 @@
+.testimonials {
+  padding: 2rem;
+  line-height: 2;
+  display: flex;
+  gap: 6rem;
+
+  div {
+    width: 100%;
+  }
+
+  h3 {
+    font-size: 40px;
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: pink;
+  }
+}

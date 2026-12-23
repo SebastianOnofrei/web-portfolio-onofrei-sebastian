@@ -7,9 +7,9 @@ const About = () => {
       <h3>About</h3>
 
       <div className="flex flex-col gap gap-24">
-        <p>{aboutMe.about1}</p>
-        <p>{aboutMe.about2}</p>
-        <p>{aboutMe.about3}</p>
+        {aboutMe.map((text) => (
+          <p>{text}</p>
+        ))}
       </div>
     </section>
   );
