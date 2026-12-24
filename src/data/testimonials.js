@@ -3,8 +3,16 @@ import felixPhoto from "../assets/felix-otelea.jpeg";
 import claudiuPhoto from "../assets/claudiu-sonica.jpeg";
 import valerioPhoto from "../assets/valerio-silari.jpeg";
 import franciscPhoto from "../assets/francisc-szasz.jpeg";
+import andreiPhoto from "../assets/andrei-cirstea.jpeg";
 
 const recommendations = [
+  {
+    name: "Andrei Cirstea",
+    avatarPhoto: andreiPhoto,
+    feedback: `During our period at Endava, Sebi showed a tremendous hunger for learning, resolving complex functions, and improving on every aspect of being a Software Developer. His consistency and dedication made me feel that no matter how hard or tight the deadline was, he would deliver with minimum interference from him or others. His communication is on the 'overcommunicating' side, creating a level of transparency that builds a relaxing environment. Altogether, I can recommend him to anyone who wants to work with a truly passionate engineer with a strong capacity to create relaxing communication.`,
+    profession:
+      "Program Manager | Senior Agile Project Manager | Senior Scrum Master",
+  },
   {
     name: "Francisc Szasz",
     avatarPhoto: franciscPhoto,

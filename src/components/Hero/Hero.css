@@ -2,20 +2,20 @@
   background-image: url("../../assets/hero.jpg");
   background-size: cover;
   height: 100dvh;
-}
 
-span,
-li {
-  color: var(--white);
-  font-weight: 700;
-  font-size: 1.35rem;
-  transition: all 0.5s ease;
-  cursor: pointer;
-}
+  span,
+  li {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.35rem;
+    transition: all 0.5s ease;
+    cursor: pointer;
+  }
 
-li:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 100px lightblue;
+  li:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 100px lightblue;
+  }
 }
 
 .hero-content {
