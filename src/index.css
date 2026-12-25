@@ -105,3 +105,28 @@ li {
 .border-b-2 {
   border-bottom: 2px solid black;
 }
+
+/* scrollbar */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-gray);
+}
+::-webkit-scrollbar-thumb {
+  background: #c4c7cc;
+  border: 1px solid #3a3d42;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e1e3e6;
+}
+
+/* doar pentru Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #c4c7cc #3a3d42;
+    scrollbar-width: thin;
+  }
+}
