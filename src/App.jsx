@@ -19,7 +19,7 @@ function App() {
       <Skills />
       {/* <RecentWork /> */}
       {/* recent work .. dupa ce mai fac cate un proiect, sa am si githubu facut :) */}
-      <ContactForm />
+
       <Showcase />
       <Testimonials />
       <Footer />

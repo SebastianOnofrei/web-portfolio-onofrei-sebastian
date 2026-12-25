@@ -1,3 +1,4 @@
+import { NavLink } from "react-router";
 import "./Hero.css";
 
 const Hero = () => {
@@ -17,7 +18,7 @@ const Hero = () => {
           <li>
             <a href="#skills">Skills</a>
           </li>
-          <li>Contact</li>
+          <NavLink to="/contact">Contact</NavLink>
         </ul>
       </div>
     </main>
