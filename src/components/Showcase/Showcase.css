@@ -1,0 +1,243 @@
+.showcase {
+  --bg: #f5f6f8;
+  --ink: #171a21;
+  --muted: #646b78;
+  --line: #d9dce3;
+  --accent: #e8481c; /* schimbă cu accentul site-ului tău */
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Signika", sans-serif;
+}
+.showcase * {
+  box-sizing: border-box;
+}
+.showcase button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.showcase :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ===== Index ===== */
+.index {
+  h3 {
+    font-size: 40px;
+  }
+}
+
+.index__label {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+.index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index__list li {
+  border-top: 1px solid var(--line);
+}
+.index__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.showcase .index__row {
+  display: block;
+  width: 100%;
+  padding: 2.6rem 0;
+  overflow: hidden;
+  text-align: left;
+  transition:
+    opacity 0.35s,
+    color 0.35s;
+}
+.index__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.index__title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.index__tech {
+  color: var(--muted);
+  text-align: right;
+}
+.index__thumb {
+  display: none;
+}
+.is-hovering .index__row {
+  opacity: 0.25;
+}
+.is-hovering .index__row.is-active {
+  opacity: 1;
+  color: var(--accent);
+}
+.index__row.is-active .index__title {
+  translate: 0.3em 0;
+}
+
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  /* width: clamp(260px, 26vw, 420px); */
+  width: 800px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.3s,
+    scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.preview.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+.preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  scale: 1;
+  transition:
+    opacity 0.35s,
+    scale 0.6s;
+}
+.preview img.is-active {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ===== Detalii ===== */
+.detail {
+  position: relative;
+  width: 100%;
+}
+.showcase .detail__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2; /* stă deasupra titlului animat */
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.detail__title {
+  margin: 0 0 2rem;
+  padding-right: 4rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+.detail__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.detail__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.detail__text {
+  margin-top: 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+.detail__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.detail__skills li {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.detail__link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.detail__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.showcase .detail__nav button {
+  padding: 0;
+}
+.showcase .detail__nav button:hover {
+  color: var(--accent);
+}
+
+/* ===== Mobile și touch ===== */
+@media (max-width: 767px), (hover: none) {
+  .preview {
+    display: none;
+  }
+  .index__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .index__tech {
+    text-align: left;
+  }
+  .index__thumb {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    order: -1;
+  }
+}
+@media (max-width: 767px) {
+  .detail__grid {
+    grid-template-columns: 1fr;
+  }
+  .detail__title {
+    padding-top: 3.5rem;
+    padding-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase * {
+    transition: none !important;
+  }
+}

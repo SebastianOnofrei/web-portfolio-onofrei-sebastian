@@ -15,6 +15,10 @@
   --white: #f4f7fa;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Typography */
 
 h1,

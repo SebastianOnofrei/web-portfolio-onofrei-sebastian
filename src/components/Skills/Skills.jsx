@@ -64,22 +64,22 @@ const groups = [
       "T-shape development",
     ],
   },
-  {
-    title: "Communication Patterns",
-    color: "#c2417a",
-    items: [
-      "Request–Response",
-      "Sync & Async",
-      "Push",
-      "Short Polling",
-      "Long Polling",
-      "Server-Sent Events",
-      "Publish/Subscribe",
-      "Multiplexing",
-      "Stateful & Stateless",
-      "Sidecar",
-    ],
-  },
+  // {
+  //   title: "Communication Patterns",
+  //   color: "#c2417a",
+  //   items: [
+  //     "Request–Response",
+  //     "Sync & Async",
+  //     "Push",
+  //     "Short Polling",
+  //     "Long Polling",
+  //     "Server-Sent Events",
+  //     "Publish/Subscribe",
+  //     "Multiplexing",
+  //     "Stateful & Stateless",
+  //     "Sidecar",
+  //   ],
+  // },
   {
     title: "Currently Learning",
     color: "#555555",
@@ -89,7 +89,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section className="sk-container">
+    <section className="sk-container" id="skills">
       <div className="sk">
         <h2>Skills</h2>
         {groups.map((g) => (

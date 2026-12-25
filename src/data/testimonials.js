@@ -13,14 +13,6 @@ const recommendations = [
     profession:
       "Program Manager | Senior Agile Project Manager | Senior Scrum Master",
   },
-  {
-    name: "Francisc Szasz",
-    avatarPhoto: franciscPhoto,
-    feedback: `Ever since i've met Sebastian 8 years ago, he proved that he's a disciplined and ambitious person. We've worked on several projects together and he was always serious, professional and upright. For the last few years he mentored me in direction of Full stack development, focusing on Frontend frameworks, best practices, and many other key concepts.
-
-He inspired me the drive and desire to always aim for excellence and to be a better version of myself everyday. He is a calm and kind-hearted person who loves to work and share his knowledge to others, and I believe there are very few like him.`,
-    profession: "Full-stack Engineer | Freelancer",
-  },
 
   {
     name: "Claudiu Sonica",
@@ -30,7 +22,7 @@ He inspired me the drive and desire to always aim for excellence and to be a bet
   },
   {
     name: "Valerio Sillari",
-    avatarPhoto: valerioPhoto,
+    avatarPhoto: emilPhoto,
     feedback: `I’ve worked with Sebastian on a project for our company, Endava.
 
 
@@ -54,11 +46,19 @@ I think he is on the right path for improving his skills and carreer as a Softwa
     profession: "Fullstack Engineer @RSystems",
   },
   {
-    name: "Iuga Emil",
-    avatarPhoto: emilPhoto,
-    feedback: `I'm thrilled to highlight Sebastian's exceptional qualities. His coding finesse is awe-inspiring, matched only by his unrelenting work ethic. He embodies lifelong learning, fearlessly diving into new tech, while his friendship is a true treasure.`,
-    profession: "Fullstack Engineer @Trimble",
+    name: "Francisc Szasz",
+    avatarPhoto: franciscPhoto,
+    feedback: `Ever since i've met Sebastian 8 years ago, he proved that he's a disciplined and ambitious person. We've worked on several projects together and he was always serious, professional and upright. For the last few years he mentored me in direction of Full stack development, focusing on Frontend frameworks, best practices, and many other key concepts.
+
+He inspired me the drive and desire to always aim for excellence and to be a better version of myself everyday. He is a calm and kind-hearted person who loves to work and share his knowledge to others, and I believe there are very few like him.`,
+    profession: "Full-stack Engineer | Freelancer",
   },
+  // {
+  //   name: "Iuga Emil",
+  //   avatarPhoto: emilPhoto,
+  //   feedback: `I'm thrilled to highlight Sebastian's exceptional qualities. His coding finesse is awe-inspiring, matched only by his unrelenting work ethic. He embodies lifelong learning, fearlessly diving into new tech, while his friendship is a true treasure.`,
+  //   profession: "Fullstack Engineer @Trimble",
+  // },
 ];
 
 export default recommendations;

@@ -21,7 +21,16 @@ const jobs = [
       "Learned web scraping through hands-on work on a real project, rather than only through theory.",
       "Built a practical foundation in C++, Python and the way data travels from its source to the screen.",
     ],
-    stack: ["Python", "C++", "Qt", "MySQL", "Git"],
+    stack: [
+      "Python",
+      "C++",
+      "QT6",
+      "MySQL",
+      "Git",
+      "Github",
+      "Trello",
+      "Figma",
+    ],
   },
   {
     company: "Endava",
@@ -43,22 +52,29 @@ const jobs = [
       "Worked with Agile and other methodologies as part of cross-disciplinary, multicultural teams.",
     ],
     stack: [
+      "HTML5",
+      "CSS3",
+      "SASS",
+      "React",
+      "Angular",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Python",
       "PHP",
       "Twig",
       "Docker",
       "RabbitMQ",
-      "Route 53",
-      "CloudFront",
-      "CloudWatch",
-      "IAM",
-      "React",
-      "Angular",
-      "TypeScript",
-      "Node.js",
-      "Python",
+      "AWS IAM",
+      "AWS S3",
+      "AWS CloudFront",
+      "AWS CloudWatch",
       "AWS Lambda",
-      "API Gateway",
-      "S3",
+      "AWS API Gateway",
+      "AWS Route 53",
+      "Figma",
+      "Zeppelin",
+      "Localise",
     ],
   },
   {
@@ -79,8 +95,14 @@ const jobs = [
       "Briefly joined the Yahoo Ads project for about one week, getting a first look at its context.",
     ],
     stack: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React",
       "Angular",
-      "RxJS",
+      "Vue",
+      "Next.Js",
       "Node.js",
       "GraphQL",
       "MongoDB",
@@ -108,20 +130,23 @@ const jobs = [
       "Completed an intensive training program with multiple certifications, focusing on AI foundations and AWS Cloud.",
     ],
     stack: [
-      "Azure",
-      "Kubernetes",
-      "Docker",
-      "Hexagonal Architecture",
+      "HTML5",
       "React",
       "TypeScript",
       "Node.js",
+      "REST APIs",
       "GraphQL",
+      "SOAP web services",
       "MongoDB",
       "Kafka",
       "WebSockets",
       "MQTT",
       "Storybook",
       "Jest",
+      "Azure",
+      "Kubernetes",
+      "Docker",
+      "Hexagonal Architecture",
     ],
   },
 ];
@@ -131,7 +156,7 @@ export default function Experience() {
   const job = jobs[active];
 
   return (
-    <section className="xp-container">
+    <section className="xp-container" id="work">
       <div className="xp" style={{ "--c": job.color }}>
         <h2>Experience</h2>
 
@@ -169,7 +194,7 @@ export default function Experience() {
 
         <div className="xp-card" aria-live="polite">
           <h3>
-            {job.role} at {job.company}
+            {job.role} @{job.company}
           </h3>
           <p>
             {job.client ? `Client: ${job.client} · ` : ""}

@@ -1,0 +1,50 @@
+.contact {
+  box-sizing: border-box;
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  color: #171a21;
+  font-family: "Signika", sans-serif;
+}
+.contact * {
+  box-sizing: border-box;
+}
+.contact h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.05;
+}
+.contact input,
+.contact textarea,
+.contact button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d9dce3;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.contact textarea {
+  resize: vertical;
+}
+.contact :focus-visible {
+  outline: 2px solid #e8481c;
+  outline-offset: 2px;
+}
+.contact button {
+  border-color: #e8481c;
+  background: #e8481c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact button:hover {
+  filter: brightness(0.92);
+}
+.contact .contact__honey {
+  display: none;
+}
