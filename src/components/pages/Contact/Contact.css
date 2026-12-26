@@ -1,0 +1,30 @@
+.contact {
+  background-color: var(--white);
+  height: 100dvh;
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+
+    ul {
+      display: flex;
+      gap: 2rem;
+
+      li {
+        list-style: none;
+      }
+    }
+  }
+}
+
+img {
+  width: 500px;
+  aspect-ratio: 16/9;
+  padding: 2rem;
+  border-radius: 4rem;
+}
+
+.contact__container {
+  width: 60%;
+  height: 100%;
+}

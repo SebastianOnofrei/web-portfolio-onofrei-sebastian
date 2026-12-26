@@ -1,4 +1,4 @@
-.contact {
+.contactForm {
   box-sizing: border-box;
   display: grid;
   gap: 1rem;
@@ -9,17 +9,17 @@
   color: #171a21;
   font-family: "Signika", sans-serif;
 }
-.contact * {
+.contactForm * {
   box-sizing: border-box;
 }
-.contact h1 {
+.contactForm h1 {
   margin: 0 0 1rem;
   font-size: clamp(2.5rem, 8vw, 4.5rem);
   line-height: 1.05;
 }
-.contact input,
-.contact textarea,
-.contact button {
+.contactForm input,
+.contactForm textarea,
+.contactForm button {
   width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid #d9dce3;
@@ -28,23 +28,23 @@
   color: inherit;
   font: inherit;
 }
-.contact textarea {
+.contactForm textarea {
   resize: vertical;
 }
-.contact :focus-visible {
+.contactForm :focus-visible {
   outline: 2px solid #e8481c;
   outline-offset: 2px;
 }
-.contact button {
+.contactForm button {
   border-color: #e8481c;
   background: #e8481c;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
 }
-.contact button:hover {
+.contactForm button:hover {
   filter: brightness(0.92);
 }
-.contact .contact__honey {
+.contactForm .contact__honey {
   display: none;
 }

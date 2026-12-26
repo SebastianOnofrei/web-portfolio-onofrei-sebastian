@@ -44,7 +44,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact" onSubmit={onSubmit}>
+    <form className="contactForm" onSubmit={onSubmit}>
       <h1>Contact</h1>
       <input
         type="text"

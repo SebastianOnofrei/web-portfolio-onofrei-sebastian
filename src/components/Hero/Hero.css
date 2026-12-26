@@ -1,7 +1,22 @@
 .hero {
-  background-image: url("../../assets/hero.jpg");
+  /* background:
+    linear-gradient(
+      to right,
+      #101826 calc(50% - 37.5dvh),
+      transparent calc(50% - 22dvh),
+      transparent calc(50% + 22dvh),
+      #101826 calc(50% + 37.5dvh)
+    ),
+    url("../../assets/myphoto.webp") center / auto 100% no-repeat,
+    #101826; */
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url("../../assets/myphoto.jpeg");
   background-size: cover;
+
   height: 100dvh;
+  width: 100%;
 
   span,
   li {

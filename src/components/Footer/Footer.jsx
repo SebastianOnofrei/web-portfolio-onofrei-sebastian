@@ -1,5 +1,5 @@
 import "./Footer.css";
-import heroImg from "../../assets/hero.jpg";
+import avatarImg from "../../assets/meavatar.jpeg";
 
 const Footer = () => {
   return (
@@ -8,7 +8,7 @@ const Footer = () => {
         <div>
           <h2>Have something in mind?</h2>
           <div className="flex flex-row align-center gap gap-16">
-            <img src={heroImg} alt="my avatar" />
+            <img src={avatarImg} alt="my avatar" />
             <h2>Let's build it together.</h2>
           </div>
         </div>
