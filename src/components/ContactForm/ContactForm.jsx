@@ -45,7 +45,7 @@ export default function ContactForm() {
 
   return (
     <form className="contactForm" onSubmit={onSubmit}>
-      <h1>Contact</h1>
+      <h2>Let's build something cool together</h2>
       <input
         type="text"
         name="_honey"
@@ -53,26 +53,37 @@ export default function ContactForm() {
         autoComplete="off"
         className="contact__honey"
       />
-      <input name="name" placeholder="Nume" aria-label="Nume" required />
+      <label htmlFor="name">Name</label>
+      <input
+        name="name"
+        id="name"
+        placeholder="James Roberts"
+        aria-label="Nume"
+        required
+      />
+      <label htmlFor="email">Email</label>
       <input
         name="email"
+        id="email"
         type="email"
         placeholder="Email"
         aria-label="Email"
         required
       />
+      <label htmlFor="message">Message</label>
       <textarea
         name="message"
-        placeholder="Mesaj"
-        aria-label="Mesaj"
-        rows="6"
+        id="message"
+        placeholder="Message"
+        aria-label="Message"
+        rows="3"
         required
       />
       <button type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Se trimite..." : "Trimite"}
+        {status === "sending" ? "Sending..." : "Send"}
       </button>
       {status === "error" && (
-        <p role="alert">Mesajul nu s-a trimis. Te rog să încerci din nou.</p>
+        <p role="alert">Message was not sent. Please try again.</p>
       )}
     </form>
   );

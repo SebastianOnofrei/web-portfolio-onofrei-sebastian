@@ -18,7 +18,9 @@ const Hero = () => {
           <li>
             <a href="#skills">Skills</a>
           </li>
-          <NavLink to="/contact">Contact</NavLink>
+          <li>
+            <NavLink to="/contact">Contact</NavLink>
+          </li>
         </ul>
       </div>
     </main>

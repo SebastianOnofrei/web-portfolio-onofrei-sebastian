@@ -8,9 +8,21 @@ import Hero from "./components/Hero/Hero";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
 
-import ContactForm from "./components/ContactForm/ContactForm";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 function App() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [hash]);
+
   return (
     <>
       <Hero />

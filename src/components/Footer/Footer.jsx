@@ -1,5 +1,6 @@
 import "./Footer.css";
 import avatarImg from "../../assets/meavatar.jpeg";
+import { NavLink } from "react-router";
 
 const Footer = () => {
   return (
@@ -12,7 +13,10 @@ const Footer = () => {
             <h2>Let's build it together.</h2>
           </div>
         </div>
-        <button>Get in touch</button>
+
+        <NavLink to="/contact">
+          <button>Get in touch</button>
+        </NavLink>
       </div>
       <div></div>
     </footer>

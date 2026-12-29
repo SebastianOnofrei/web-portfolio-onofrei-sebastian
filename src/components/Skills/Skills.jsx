@@ -14,7 +14,6 @@ const groups = [
       "Vue",
       "TailwindCSS",
       "Storybook",
-      "Jest",
       "Vite",
     ],
   },
@@ -54,15 +53,7 @@ const groups = [
   {
     title: "Tools & Ways of Working",
     color: "#b7791f",
-    items: [
-      "Git",
-      "GitHub",
-      "GitLab",
-      "JIRA",
-      "Trello",
-      "Agile",
-      "T-shape development",
-    ],
+    items: ["Git", "GitHub", "GitLab", "JIRA", "Agile"],
   },
   // {
   //   title: "Communication Patterns",
