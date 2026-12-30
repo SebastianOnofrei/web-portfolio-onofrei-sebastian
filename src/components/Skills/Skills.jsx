@@ -79,54 +79,9 @@ const groups = [
   },
 ];
 
-export const certifications = [
-  {
-    title: "Graph Developer - Associate",
-    issuer: "Apollo GraphQL",
-    date: "Oct 2025",
-    value: "Validates the GraphQL skills behind the APIs I build.",
-    url: "https://www.apollographql.com/tutorials/certifications/c35dab75-420f-48c2-9612-d893fa6dc0cc",
-  },
-  {
-    title: "AI Fluency: Framework and Foundations",
-    issuer: "Anthropic, Claude Academy",
-    date: "Dec 2026",
-    value: "A structured approach to using AI effectively and responsibly.",
-    url: "https://academy.claude.com/verify/2917862a453a2a4223b728c3da90aedc",
-  },
-  {
-    title: "Travel and Transportation Industry Jumpstart",
-    issuer: "IBM",
-    date: "Oct 2025",
-    value: "Industry knowledge to support my work in travel.",
-    url: "https://www.credly.com/badges/0a76fbd3-bce0-42d9-a180-e5d5d31659cc/public_url",
-  },
-];
-
 export default function Skills() {
   return (
     <section className="sk-container">
-      <div className="certifications">
-        <h2>Certifications</h2>
-        <ul>
-          {certifications.map((certification) => (
-            <li key={certification.url}>
-              <a
-                href={certification.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <h3>{certification.title}</h3>
-
-                <div className="flex gap gap-16">
-                  <span>{certification.issuer}</span>
-                  <span>{certification.date}</span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
       <div className="sk" id="skills">
         <h2>Skills</h2>
         <SkillsList groups={groups} />

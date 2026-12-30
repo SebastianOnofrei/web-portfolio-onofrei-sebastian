@@ -6,6 +6,7 @@ import Testimonials from "./components/Testimonials/Testimonials";
 import Footer from "./components/Footer/Footer";
 import Intro from "./components/Intro/Intro";
 import Hero from "./components/Hero/Hero";
+import Certifications from "./components/Certifications/Certifications";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
 
@@ -33,6 +34,7 @@ function App() {
       {/* <Services /> */}
       {/* pe viitor cand mai fac ceva experienta de freelance */}
       <Experience />
+      <Certifications />
       <Skills />
       {/* <RecentWork /> */}
       {/* recent work .. dupa ce mai fac cate un proiect, sa am si githubu facut :) */}

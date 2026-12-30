@@ -1,0 +1,77 @@
+.panels {
+  box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  height: clamp(440px, 78svh, 720px);
+  padding: 8px;
+  list-style: none;
+}
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--c, var(--black));
+  color: #fff;
+  transition: flex-grow 0.8s cubic-bezier(0.65, 0.05, 0, 1);
+}
+.panel.is-active {
+  flex-grow: 4.5;
+}
+
+/* covers the panel; links inside a panel sit above it */
+.panel__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.panel__hit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -8px;
+}
+
+/* open: shown in the growing panel. closed: shown in the squeezed ones */
+.panel__open,
+.panel__closed {
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+.panel:not(.is-active) .panel__open,
+.panel.is-active .panel__closed {
+  opacity: 0;
+  visibility: hidden;
+}
+.panel.is-active .panel__open {
+  transition-delay: 0.3s;
+}
+
+@media (max-width: 767px) {
+  .panels {
+    flex-direction: column;
+    height: clamp(500px, 80svh, 680px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel__open,
+  .panel__closed {
+    transition: none;
+  }
+}
+
+/* phones held sideways */
+@media (max-height: 500px) and (min-width: 480px) {
+  .panels {
+    flex-direction: row;
+    height: max(260px, 84svh);
+  }
+}

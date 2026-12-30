@@ -1,0 +1,15 @@
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.24em;
+}
+/* each word is a window the letters rise into; padding leaves room for g, y */
+.letters__word {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  white-space: nowrap;
+}
+.letter {
+  display: inline-block;
+}

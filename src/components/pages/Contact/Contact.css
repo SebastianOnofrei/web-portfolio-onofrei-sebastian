@@ -1,4 +1,9 @@
+/* The page fills the screen exactly. Spacing, photo and message box flex with
+   the height; it only scrolls if the screen is too short for the fields. */
 .contact {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
   background-color: var(--white);
   color: var(--black);
@@ -6,23 +11,31 @@
 }
 
 .contact__body {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px clamp(40px, 7vw, 120px);
-  padding: clamp(24px, 4vw, 64px) var(--gutter) 64px;
+  gap: clamp(16px, 3svh, 40px) clamp(40px, 7vw, 120px);
+  padding: clamp(4px, 2svh, 32px) var(--gutter) clamp(20px, 4svh, 48px);
+}
+
+.contact__container {
+  display: flex;
 }
 
 .contact__links {
-  display: grid;
-  gap: 28px;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2svh, 24px);
 
+  /* takes the height that is left, and never adds any */
   img {
+    flex: 1 1 0;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 0;
+    min-height: 0;
     border-radius: 20px;
     object-fit: cover;
-    object-position: 75% 50%;
+    object-position: 75% 30%;
   }
 
   h4 {
@@ -36,7 +49,7 @@
 
   a {
     display: inline-block;
-    padding: 6px 0;
+    padding: 4px 0;
     color: inherit;
     font-size: var(--text-lead);
     text-decoration: none;
@@ -52,5 +65,29 @@
 @media (max-width: 900px) {
   .contact__body {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .contact__links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 24px;
+
+    img,
+    h4 {
+      display: none;
+    }
+
+    /* lets the phone number and LinkedIn share a line */
+    div,
+    ul {
+      display: contents;
+    }
+
+    a {
+      padding: 6px 0;
+      font-size: var(--text-body);
+    }
   }
 }

@@ -61,3 +61,18 @@
     padding: 16px var(--gutter) 24px;
   }
 }
+
+/* phones held sideways: everything still fits on one screen */
+@media (max-height: 560px) {
+  .hero {
+    min-height: 320px;
+  }
+  .hero__marquee {
+    font-size: min(var(--text-giant), 26svh);
+  }
+  .hero__row {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px var(--gutter) 16px;
+  }
+}
