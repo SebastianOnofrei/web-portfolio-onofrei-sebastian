@@ -74,3 +74,31 @@
 .contact__socials {
   padding: 1rem 0;
 }
+
+@media (max-width: 900px) {
+  .contact {
+    > div {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      padding: 1rem 20px;
+    }
+
+    img {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 1rem 0;
+      border-radius: 2rem;
+    }
+  }
+  .contact__links {
+    padding: 0 20px;
+  }
+  .contact__container {
+    width: 100%;
+  }
+}

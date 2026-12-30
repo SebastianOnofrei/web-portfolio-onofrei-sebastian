@@ -1,24 +1,32 @@
 import ContactForm from "../../ContactForm/ContactForm";
 import "./Contact.css";
 import heroImg from "../../../assets/myphoto.jpeg";
-import { NavLink } from "react-router-dom";
+import TransitionLink from "../../PageTransition/TransitionLink";
 
 const Contact = () => {
   return (
     <section className="contact">
       <nav>
         <div>
-          <NavLink to="/">@SebastianOnofrei</NavLink>
+          <TransitionLink to="/" label="Home">
+            @SebastianOnofrei
+          </TransitionLink>
         </div>
         <ul>
           <li>
-            <NavLink to="/#about">About</NavLink>
+            <TransitionLink to="/#about" label="About">
+              About
+            </TransitionLink>
           </li>
           <li>
-            <NavLink to="/#work">Work</NavLink>
+            <TransitionLink to="/#work" label="Work">
+              Work
+            </TransitionLink>
           </li>
           <li>
-            <NavLink to="/#skills">Skills</NavLink>
+            <TransitionLink to="/#skills" label="Skills">
+              Skills
+            </TransitionLink>
           </li>
         </ul>
       </nav>

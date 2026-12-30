@@ -1,12 +1,12 @@
 .about {
-  padding: 2rem;
-  line-height: 2;
+  padding: 5rem 2rem;
   display: flex;
   align-items: baseline;
   gap: 6rem;
 
   div {
     width: 100%;
+    max-width: 900px;
   }
 
   h3 {
@@ -15,6 +15,15 @@
   }
 
   p {
-    font-size: 20px;
+    font-size: clamp(20px, 2.1vw, 28px);
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 800px) {
+  .about {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 4rem 20px;
   }
 }

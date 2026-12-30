@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap, prefersStill, ScrollTrigger } from "../../utils/motion";
 import "./Experience.css";
 
-// Oldest first. "months" sets the width of each segment.
+// Oldest first. The page shows them newest first.
 const jobs = [
   {
     company: "Siemens",
     role: "Software Development Intern",
     period: "Jul 2021 – Oct 2021",
-    months: 4,
     color: "#0f9f96",
     highlight: ["C++ and Python on a news aggregator"],
     points: [
@@ -37,7 +37,6 @@ const jobs = [
     role: "Software Engineer",
     client: "Europa-Park and Concordia (NGO)",
     period: "Dec 2021 – Jan 2024",
-    months: 26,
     color: "#e0603a",
     highlight: ["2 product domains: e-commerce and edtech"],
     points: [
@@ -82,7 +81,6 @@ const jobs = [
     company: "Nagarro",
     role: "Senior Software Engineer",
     period: "Jan 2024 – Oct 2024",
-    months: 10,
     color: "#7a6ad8",
     points: [
       `Helped build a new internal vacation planner, giving employees one place to plan their time off.`,
@@ -116,7 +114,6 @@ const jobs = [
     role: "Fullstack Engineer",
     client: "Lufthansa",
     period: "Nov 2024 – Oct 2026",
-    months: 24,
     color: "#2f7de1",
     highlight: ["5× better build time after moving from CRA to Vite"],
     points: [
@@ -129,7 +126,6 @@ const jobs = [
       `Delivered login, roles and permissions, giving users access to the right data and actions.`,
       `Built real-time features with Kafka, MQTT and WebSockets.`,
       `Mentored 10 colleagues, onboarded new developers and presented work directly to the client.`,
-      ,
     ],
     stack: [
       "HTML5",
@@ -153,76 +149,114 @@ const jobs = [
   },
 ];
 
+const newestFirst = [...jobs].reverse();
+const VISIBLE_POINTS = 3;
+
+const JobCard = ({ job }) => {
+  const [open, setOpen] = useState(false);
+  const points = open ? job.points : job.points.slice(0, VISIBLE_POINTS);
+
+  return (
+    <article className="xp-card" style={{ "--c": job.color }}>
+      <header>
+        <h3>{job.company}</h3>
+        <div className="xp-meta">
+          <p>{job.role}</p>
+          <p>{job.period}</p>
+          {job.client && <p>Client: {job.client}</p>}
+        </div>
+      </header>
+
+      {job.highlight && <p className="xp-big">{job.highlight[0]}</p>}
+
+      <ul className="xp-log">
+        {points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        className="xp-more"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Show less" : `Show all ${job.points.length} points`}
+      </button>
+
+      <ul className="xp-stack">
+        {job.stack.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+    </article>
+  );
+};
+
 export default function Experience() {
-  const [active, setActive] = useState(jobs.length - 1);
-  const job = jobs[active];
+  const list = useRef(null);
+
+  useEffect(() => {
+    const items = [...list.current.children];
+
+    // A card that fits sticks near the top. A taller one sticks only once its
+    // last line is on screen, so nothing is covered before it can be read.
+    const place = () => {
+      items.forEach((item, i) => {
+        const pinned = 20 + i * 14;
+        const fromBottom = window.innerHeight - item.offsetHeight - 20;
+        item.style.top = `${Math.min(pinned, fromBottom)}px`;
+        item.firstElementChild.style.transformOrigin =
+          fromBottom < pinned ? "50% 100%" : "50% 0%";
+      });
+    };
+    place();
+
+    let refreshTimer;
+    const sizes = new ResizeObserver(() => {
+      place();
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    items.forEach((item) => sizes.observe(item));
+    window.addEventListener("resize", place);
+
+    const ctx = gsap.context(() => {
+      if (prefersStill()) return;
+      const tilt = window.innerWidth < 700 ? 0.8 : 2;
+      items.slice(0, -1).forEach((item, i) => {
+        gsap.to(item.firstElementChild, {
+          scale: 0.93,
+          rotation: i % 2 ? tilt : -tilt,
+          ease: "none",
+          scrollTrigger: {
+            trigger: items[i + 1],
+            start: "top 85%",
+            end: "top 10%",
+            scrub: true,
+          },
+        });
+      });
+    });
+
+    return () => {
+      ctx.revert();
+      sizes.disconnect();
+      clearTimeout(refreshTimer);
+      window.removeEventListener("resize", place);
+    };
+  }, []);
 
   return (
     <section className="xp-container" id="work">
-      <div className="xp" style={{ "--c": job.color }}>
+      <div className="xp">
         <h2>Experience</h2>
-
-        <div className="xp-bar">
-          {jobs.map((j, i) => (
-            <button
-              key={j.company}
-              aria-label={`${j.company}, ${j.period}`}
-              aria-pressed={i === active}
-              style={{ flex: j.months, background: j.color }}
-              onClick={() => setActive(i)}
-            />
+        <ol className="xp-list" ref={list}>
+          {newestFirst.map((job) => (
+            <li key={job.company}>
+              <JobCard job={job} />
+            </li>
           ))}
-        </div>
-        <div className="xp-names">
-          <span className="xp-mark">Start · Jul 2021</span>
-          {jobs.map((j, i) => (
-            <button
-              key={j.company}
-              aria-pressed={i === active}
-              style={{ "--c": j.color }}
-              onClick={() => setActive(i)}
-            >
-              {j.company}
-            </button>
-          ))}
-          <span className="xp-mark">
-            Today ·{" "}
-            {new Date().toLocaleDateString("en-GB", {
-              month: "short",
-              year: "numeric",
-            })}
-          </span>
-        </div>
-
-        <div className="xp-card" aria-live="polite">
-          <h3>
-            {job.role} @{job.company}
-          </h3>
-          <p>
-            {job.client ? `Client: ${job.client} · ` : ""}
-            {job.period}
-          </p>
-          {job.highlight && (
-            <p className="xp-big">
-              <strong>{job.highlight[0]}</strong>{" "}
-              <span>{job.highlight[1]}</span>
-            </p>
-          )}
-          {job.points.length > 0 && (
-            <ul className="xp-log" key={job.company}>
-              {job.points.map((p, i) => (
-                <li key={p} style={{ "--i": i }}>
-                  {p}
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className="xp-stack">
-            {job.stack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
+        </ol>
       </div>
     </section>
   );

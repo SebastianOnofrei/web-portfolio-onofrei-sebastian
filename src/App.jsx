@@ -4,6 +4,7 @@ import About from "./components/About/About";
 import Showcase from "./components/Showcase/Showcase";
 import Testimonials from "./components/Testimonials/Testimonials";
 import Footer from "./components/Footer/Footer";
+import Intro from "./components/Intro/Intro";
 import Hero from "./components/Hero/Hero";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
@@ -26,6 +27,7 @@ function App() {
 
   return (
     <>
+      <Intro />
       <Hero />
       <About />
       {/* <Services /> */}

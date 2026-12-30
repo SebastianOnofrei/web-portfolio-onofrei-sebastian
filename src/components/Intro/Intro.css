@@ -1,0 +1,36 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: clamp(20px, 5vw, 64px);
+  background: var(--black);
+  color: var(--white);
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.intro__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--light-gray);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.intro__number {
+  font-size: clamp(120px, 26vw, 340px);
+  font-weight: 700;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro__name {
+  font-size: clamp(18px, 2vw, 28px);
+}

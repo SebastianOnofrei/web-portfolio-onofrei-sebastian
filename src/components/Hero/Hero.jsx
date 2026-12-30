@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import TransitionLink from "../PageTransition/TransitionLink";
 import "./Hero.css";
 
 const Hero = () => {
@@ -19,7 +19,9 @@ const Hero = () => {
             <a href="#skills">Skills</a>
           </li>
           <li>
-            <NavLink to="/contact">Contact</NavLink>
+            <TransitionLink to="/contact" label="Contact">
+              Contact
+            </TransitionLink>
           </li>
         </ul>
       </div>
