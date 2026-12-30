@@ -33,10 +33,14 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="contact" role="status">
-        <h1>Thank you!</h1>
+      <div className="contactForm" role="status">
+        <h2>Thank you!</h2>
         <p>I have received your message and will come back to you soon.</p>
-        <button type="button" onClick={() => setStatus("idle")}>
+        <button
+          className="pill pill--dark"
+          type="button"
+          onClick={() => setStatus("idle")}
+        >
           Send another message
         </button>
       </div>
@@ -54,20 +58,13 @@ export default function ContactForm() {
         className="contact__honey"
       />
       <label htmlFor="name">Name</label>
-      <input
-        name="name"
-        id="name"
-        placeholder="James Roberts"
-        aria-label="Nume"
-        required
-      />
+      <input name="name" id="name" placeholder="James Roberts" required />
       <label htmlFor="email">Email</label>
       <input
         name="email"
         id="email"
         type="email"
         placeholder="Email"
-        aria-label="Email"
         required
       />
       <label htmlFor="message">Message</label>
@@ -75,11 +72,14 @@ export default function ContactForm() {
         name="message"
         id="message"
         placeholder="Message"
-        aria-label="Message"
         rows="3"
         required
       />
-      <button type="submit" disabled={status === "sending"}>
+      <button
+        className="pill pill--dark"
+        type="submit"
+        disabled={status === "sending"}
+      >
         {status === "sending" ? "Sending..." : "Send"}
       </button>
       {status === "error" && (

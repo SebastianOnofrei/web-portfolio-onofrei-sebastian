@@ -1,5 +1,5 @@
 .about {
-  padding: 5rem 2rem;
+  padding: 5rem var(--gutter);
   display: flex;
   align-items: baseline;
   gap: 6rem;
@@ -10,7 +10,7 @@
   }
 
   h3 {
-    font-size: 40px;
+    font-size: var(--text-title);
     min-width: 220px;
   }
 
@@ -24,6 +24,6 @@
   .about {
     flex-direction: column;
     gap: 1.5rem;
-    padding: 4rem 20px;
+    padding: 4rem var(--gutter);
   }
 }

@@ -1,74 +1,63 @@
 .hero {
-  /* background:
-    linear-gradient(
-      to right,
-      #101826 calc(50% - 37.5dvh),
-      transparent calc(50% - 22dvh),
-      transparent calc(50% + 22dvh),
-      #101826 calc(50% + 37.5dvh)
-    ),
-    url("../../assets/myphoto.webp") center / auto 100% no-repeat,
-    #101826; */
-
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  color: var(--white);
   background:
-    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    url("../../assets/myphoto.jpeg");
-  background-size: cover;
+    linear-gradient(
+      rgb(11 12 14 / 0.6),
+      rgb(11 12 14 / 0.1) 28%,
+      rgb(11 12 14 / 0.15) 50%,
+      rgb(11 12 14 / 0.92)
+    ),
+    url("../../assets/myphoto.jpeg") 50% 30% / cover;
+}
 
-  height: 100dvh;
-  width: 100%;
+.hero__marquee {
+  font-size: var(--text-giant);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
 
-  span,
-  li {
-    color: var(--white);
-    font-weight: 700;
-    font-size: 1.35rem;
-    transition: all 0.5s ease;
-    cursor: pointer;
+.hero__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-  }
-
-  li:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 100px lightblue;
+  > span {
+    padding-right: 0.22em;
   }
 }
 
-.hero-content {
-  padding: 26px 80px;
+.hero__row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px 48px;
+  padding: 24px var(--gutter) 32px;
 
-  ul {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    list-style-type: none;
+  p {
+    max-width: 34ch;
+    font-size: var(--text-lead);
+    line-height: 1.35;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 700px) {
   .hero {
-    background-position: center;
-
-    span,
-    li {
-      font-size: 1.05rem;
-    }
+    /* keeps the face in the frame on tall screens */
+    background-position:
+      0 0,
+      70% 50%;
   }
-  .hero-content {
+  .hero__row {
     flex-direction: column;
-    gap: 12px;
-    padding: 20px 16px;
-
-    ul {
-      gap: 1.25rem;
-    }
+    align-items: stretch;
+    padding: 16px var(--gutter) 24px;
   }
 }

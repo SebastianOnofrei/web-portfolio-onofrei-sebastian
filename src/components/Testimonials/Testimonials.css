@@ -1,13 +1,13 @@
 .testimonials {
   box-sizing: border-box;
-  padding: 5rem 2rem;
+  padding: 5rem var(--gutter);
   display: flex;
   gap: 6rem;
   align-items: center;
   overflow-x: clip; /* thrown cards must not widen the page */
 
   h3 {
-    font-size: 40px;
+    font-size: var(--text-title);
   }
 }
 
@@ -113,7 +113,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 2.5rem;
-    padding: 4rem 20px;
+    padding: 4rem var(--gutter);
   }
   .testimonials__intro {
     flex: none;

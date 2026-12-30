@@ -2,22 +2,14 @@
   background: var(--white);
 }
 
-.sk {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px;
-  background: var(--white);
-  color: #000;
-  text-align: left;
-  font-family: system-ui, sans-serif;
-  line-height: 1.4;
-}
-
 .certifications {
-  background: var(--white);
   max-width: 1100px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 48px var(--gutter);
+
+  h2 {
+    font-size: var(--text-title);
+  }
   background: var(--white);
   color: #000;
   text-align: left;
@@ -47,115 +39,77 @@
     }
   }
 }
-.sk * {
-  box-sizing: border-box;
+
+/* Skills: each row fills with its colour from the side you enter it */
+.sk {
+  padding: 48px 0 72px;
+  color: var(--black);
 }
 .sk h2 {
-  margin: 0 0 10px;
-  font-size: 22px;
-  color: #000;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+  font-size: var(--text-title);
+}
+.sk-list {
+  list-style: none;
+  border-bottom: 1px solid var(--light-gray);
 }
 .sk-row {
-  display: flex;
-  gap: 16px;
-  padding: 8px 0;
-  border-top: 1px solid #ccc;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--light-gray);
 }
-.sk h3 {
-  flex: 0 0 190px;
-  margin: 4px 0;
-  font-size: 16px;
-  color: #000;
-  border-left: 4px solid var(--c);
-  padding-left: 10px;
+.sk-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c) 72%, black);
+  transform: translateY(101%);
 }
-.sk ul {
+.sk-inner {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(20px, 2.6vw, 36px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 12px 40px;
+  transition: color 0.3s ease;
+}
+.sk-inner h3 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  transition: translate 0.6s cubic-bezier(0.65, 0.05, 0, 1);
+}
+.sk-inner ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  gap: 4px 18px;
   list-style: none;
 }
-.sk li {
-  margin: 0;
-  padding: 4px 12px;
-  border: 2px solid var(--c);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 14px;
+.sk-inner li {
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
-@media (max-width: 600px) {
-  .sk-row {
-    flex-direction: column;
-    gap: 8px;
-  }
-  .sk h3 {
-    flex: none;
-  }
+.sk-row.is-active .sk-inner {
+  color: #fff;
+}
+.sk-row.is-active h3 {
+  translate: 14px 0;
 }
 
-/* Skills with physics (SkillsPit.jsx) */
-.sk-hint {
-  margin-bottom: 16px;
-  font-size: 18px;
-}
-.sk-groups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.sk-groups button {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 2px solid var(--c);
-  border-radius: 999px;
-  background: none;
-  color: #000;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.sk-groups button:hover {
-  background: color-mix(in srgb, var(--c) 70%, black);
-  color: #fff;
-}
-.sk ul.sk-pit {
-  position: relative;
-  height: 520px;
-  padding: 16px;
-  align-content: flex-end;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--black);
-}
-.sk .sk-pit li {
-  padding: 10px 18px;
-  border: 0;
-  background: color-mix(in srgb, var(--c) 70%, black);
-  color: #fff;
-  font-size: 18px;
-  line-height: 1.2;
-  white-space: nowrap;
-  cursor: grab;
-  user-select: none;
-  /* Up and down still scrolls the page on phones; sideways grabs the pill. */
-  touch-action: pan-y;
-}
-.sk-pit.is-live li {
-  position: absolute;
-  top: 0;
-  left: 0;
-  will-change: transform;
-}
-@media (max-width: 600px) {
-  .sk ul.sk-pit {
-    height: 600px;
-    padding: 12px;
+@media (max-width: 767px) {
+  .sk-inner {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .sk .sk-pit li {
-    padding: 8px 13px;
-    font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-inner,
+  .sk-inner h3 {
+    transition: none;
   }
 }

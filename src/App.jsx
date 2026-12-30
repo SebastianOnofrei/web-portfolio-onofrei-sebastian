@@ -37,7 +37,7 @@ function App() {
       {/* <RecentWork /> */}
       {/* recent work .. dupa ce mai fac cate un proiect, sa am si githubu facut :) */}
 
-      {/* <Showcase /> */}
+      <Showcase />
       {/* Dupa ce fac cateva proiecte blanao cu decizii arhitecturale nd shits. */}
       <Testimonials />
       <Footer />

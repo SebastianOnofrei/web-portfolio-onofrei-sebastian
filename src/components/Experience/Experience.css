@@ -13,7 +13,7 @@
 }
 .xp h2 {
   margin-bottom: 24px;
-  font-size: 40px;
+  font-size: var(--text-title);
 }
 
 .xp-list {
@@ -101,7 +101,7 @@
 
 @media (max-width: 600px) {
   .xp {
-    padding: 48px 16px;
+    padding: 48px var(--gutter);
   }
   .xp-log li {
     font-size: 16px;

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { gsap, introSeen, markIntroSeen, prefersStill } from "../../utils/motion";
+import {
+  gsap,
+  introSeen,
+  markIntroSeen,
+  prefersStill,
+} from "../../utils/motion";
 import "./Intro.css";
 
 // Counts to 100, then lifts like a curtain. Plays once per browser session.
@@ -45,9 +50,14 @@ const Intro = () => {
           ease: "expo.inOut",
         })
         .from(
-          ".hero-content",
+          ".hero .site-header",
           { yPercent: -120, duration: 0.9, ease: "expo.out" },
           "-=0.4",
+        )
+        .from(
+          ".hero__bottom",
+          { yPercent: 100, duration: 1.1, ease: "expo.out" },
+          "<",
         );
     });
 

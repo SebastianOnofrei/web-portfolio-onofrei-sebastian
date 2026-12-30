@@ -1,104 +1,56 @@
 .contact {
+  min-height: 100svh;
   background-color: var(--white);
+  color: var(--black);
+  font-size: var(--text-body);
+}
 
-  nav {
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-
-    div {
-      a {
-        font-family: "Signika", sans-serif;
-        font-size: large;
-        font-weight: 500;
-        color: var(--dark-gray);
-      }
-    }
-
-    ul {
-      display: flex;
-      gap: 2rem;
-      li {
-        list-style: none;
-      }
-    }
-  }
-
-  ul {
-    li {
-      list-style: none;
-    }
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: all 0.35s ease;
-
-    &:hover {
-      color: orangered;
-    }
-  }
-
-  h4 {
-    font-weight: 300;
-    color: var(--dark-gray);
-  }
-
-  img {
-    width: 500px;
-    aspect-ratio: 16/9;
-    padding: 2rem;
-    border-radius: 4rem;
-  }
+.contact__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(40px, 7vw, 120px);
+  padding: clamp(24px, 4vw, 64px) var(--gutter) 64px;
 }
 
 .contact__links {
-  display: flex;
-  flex-direction: column;
-  padding-left: 2rem;
-}
+  display: grid;
+  gap: 28px;
+  align-content: start;
 
-.contact__container {
-  width: 60%;
-  height: 100%;
-}
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    object-fit: cover;
+    object-position: 75% 50%;
+  }
 
-.contact__details {
-  padding: 2rem 0 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
+  h4 {
+    font-weight: 400;
+    color: #5b6068;
+  }
 
-.contact__socials {
-  padding: 1rem 0;
+  ul {
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+    color: inherit;
+    font-size: var(--text-lead);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.35s ease;
+
+    &:hover {
+      color: #c93a00;
+    }
+  }
 }
 
 @media (max-width: 900px) {
-  .contact {
-    > div {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    nav {
-      flex-wrap: wrap;
-      gap: 0.5rem 2rem;
-      padding: 1rem 20px;
-    }
-
-    img {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 1rem 0;
-      border-radius: 2rem;
-    }
-  }
-  .contact__links {
-    padding: 0 20px;
-  }
-  .contact__container {
-    width: 100%;
+  .contact__body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
