@@ -44,6 +44,7 @@ const ElasticPanels = ({ items, active, onActive, onSelect, className }) => {
           <button
             type="button"
             className="panel__hit"
+            data-cursor={onSelect ? "hand" : undefined}
             aria-label={item.label}
             aria-expanded={onSelect ? undefined : i === active}
             aria-haspopup={onSelect ? "dialog" : undefined}

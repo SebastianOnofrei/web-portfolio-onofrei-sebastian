@@ -72,8 +72,7 @@ const Testimonials = () => {
       const { dx, startTime } = drag;
       const velocity = Math.abs(dx) / (event.timeStamp - startTime + 1);
       drag = null;
-      const thrown =
-        Math.abs(dx) > 90 || (velocity > 0.5 && Math.abs(dx) > 25);
+      const thrown = Math.abs(dx) > 90 || (velocity > 0.5 && Math.abs(dx) > 25);
       if (thrown) throwTo(Math.sign(dx));
       else layOut();
     };
@@ -115,7 +114,7 @@ const Testimonials = () => {
         </div>
       </div>
 
-      <div className="testimonials__deck" ref={deckRef}>
+      <div className="testimonials__deck" ref={deckRef} data-cursor="hand">
         {recommendations.map((testimonial) => (
           <figure className="quote" key={testimonial.name}>
             <blockquote>

@@ -1,0 +1,75 @@
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cursor.is-shown {
+  visibility: visible;
+}
+.cursor__at {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* --x and --y are the point of the drawing that sits on the mouse */
+.cursor__shape {
+  --x: 21px;
+  --y: 21px;
+  position: absolute;
+  top: calc(var(--y) * -1);
+  left: calc(var(--x) * -1);
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: var(--x) var(--y);
+  transform: rotate(-22deg) scale(0.55);
+  opacity: 0;
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.08s linear;
+}
+.cursor__shape--arrow {
+  --x: 9px;
+  --y: 8px;
+}
+.cursor__shape--point {
+  --x: 15px;
+  --y: 6px;
+}
+.cursor__edge {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 5.4;
+}
+.cursor__ink {
+  fill: #fff;
+  stroke: var(--black);
+  stroke-width: 2;
+}
+
+.cursor[data-shape="arrow"] .cursor__shape--arrow,
+.cursor[data-shape="point"] .cursor__shape--point,
+.cursor[data-shape="hand"] .cursor__shape--hand,
+.cursor[data-shape="fist"] .cursor__shape--fist,
+.cursor[data-shape="text"] .cursor__shape--text {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 1.5, 0.4, 1),
+    opacity 0.08s linear;
+}
+.cursor.is-down[data-shape] .cursor__shape {
+  transform: scale(0.88);
+}
