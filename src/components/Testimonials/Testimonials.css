@@ -1,24 +1,121 @@
 .testimonials {
-  padding: 2rem;
-  line-height: 2;
+  box-sizing: border-box;
+  padding: 5rem 2rem;
   display: flex;
   gap: 6rem;
-
-  div {
-    width: 100%;
-  }
+  align-items: center;
+  overflow-x: clip; /* thrown cards must not widen the page */
 
   h3 {
     font-size: 40px;
   }
+}
 
-  p {
+.testimonials__intro {
+  flex: 0 0 260px;
+  display: grid;
+  gap: 1rem;
+}
+
+.testimonials__buttons {
+  display: flex;
+  gap: 10px;
+
+  button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    background: none;
+    color: var(--black);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+  }
+}
+
+.testimonials__deck {
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
+  display: grid;
+  touch-action: pan-y;
+}
+
+/* All cards share one cell, so the deck is as tall as the longest quote. */
+.quote {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--white);
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  blockquote p {
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.5;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.35;
+  }
+
+  figcaption p:first-child {
     font-size: 20px;
+    font-weight: 600;
   }
 
   img {
-    width: 80px;
-    height: 80px;
+    flex: none;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.quote:nth-child(5n + 1) {
+  --card: var(--black);
+}
+.quote:nth-child(5n + 2) {
+  --card: #1f528f;
+}
+.quote:nth-child(5n + 3) {
+  --card: #8f3f28;
+}
+.quote:nth-child(5n + 4) {
+  --card: #0b655f;
+}
+.quote:nth-child(5n) {
+  --card: #4d438a;
+}
+
+@media (max-width: 900px) {
+  .testimonials {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.5rem;
+    padding: 4rem 20px;
+  }
+  .testimonials__intro {
+    flex: none;
   }
 }

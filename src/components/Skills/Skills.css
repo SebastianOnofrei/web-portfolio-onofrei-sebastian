@@ -94,3 +94,68 @@
     flex: none;
   }
 }
+
+/* Skills with physics (SkillsPit.jsx) */
+.sk-hint {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.sk-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sk-groups button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--c);
+  border-radius: 999px;
+  background: none;
+  color: #000;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sk-groups button:hover {
+  background: color-mix(in srgb, var(--c) 70%, black);
+  color: #fff;
+}
+.sk ul.sk-pit {
+  position: relative;
+  height: 520px;
+  padding: 16px;
+  align-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--black);
+}
+.sk .sk-pit li {
+  padding: 10px 18px;
+  border: 0;
+  background: color-mix(in srgb, var(--c) 70%, black);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  /* Up and down still scrolls the page on phones; sideways grabs the pill. */
+  touch-action: pan-y;
+}
+.sk-pit.is-live li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+@media (max-width: 600px) {
+  .sk ul.sk-pit {
+    height: 600px;
+    padding: 12px;
+  }
+  .sk .sk-pit li {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+}

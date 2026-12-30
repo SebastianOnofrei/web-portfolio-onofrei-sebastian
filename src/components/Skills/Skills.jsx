@@ -1,3 +1,5 @@
+import SkillsPit from "./SkillsPit";
+import { prefersStill } from "../../utils/motion";
 import "./Skills.css";
 
 const groups = [
@@ -109,7 +111,7 @@ export default function Skills() {
         <h2>Certifications</h2>
         <ul>
           {certifications.map((certification) => (
-            <li>
+            <li key={certification.url}>
               <a
                 href={certification.url}
                 target="_blank"
@@ -128,16 +130,20 @@ export default function Skills() {
       </div>
       <div className="sk">
         <h2>Skills</h2>
-        {groups.map((g) => (
-          <div className="sk-row" key={g.title} style={{ "--c": g.color }}>
-            <h3>{g.title}</h3>
-            <ul>
-              {g.items.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {prefersStill() ? (
+          groups.map((g) => (
+            <div className="sk-row" key={g.title} style={{ "--c": g.color }}>
+              <h3>{g.title}</h3>
+              <ul>
+                {g.items.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        ) : (
+          <SkillsPit groups={groups} />
+        )}
       </div>
     </section>
   );

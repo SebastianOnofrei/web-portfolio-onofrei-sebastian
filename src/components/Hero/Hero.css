@@ -52,3 +52,23 @@
     list-style-type: none;
   }
 }
+
+@media (max-width: 800px) {
+  .hero {
+    background-position: center;
+
+    span,
+    li {
+      font-size: 1.05rem;
+    }
+  }
+  .hero-content {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px;
+
+    ul {
+      gap: 1.25rem;
+    }
+  }
+}

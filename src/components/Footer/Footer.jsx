@@ -1,6 +1,6 @@
 import "./Footer.css";
 import avatarImg from "../../assets/meavatar.jpeg";
-import { NavLink } from "react-router";
+import TransitionLink from "../PageTransition/TransitionLink";
 
 const Footer = () => {
   return (
@@ -14,9 +14,9 @@ const Footer = () => {
           </div>
         </div>
 
-        <NavLink to="/contact">
+        <TransitionLink to="/contact" label="Contact">
           <button>Get in touch</button>
-        </NavLink>
+        </TransitionLink>
       </div>
       <div></div>
     </footer>
