@@ -10,6 +10,7 @@ import Experience from "./components/Experience/Experience";
 
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import Services from "./components/Services/Services";
 
 function App() {
   const { hash } = useLocation();
@@ -27,12 +28,15 @@ function App() {
     <>
       <Hero />
       <About />
+      {/* <Services /> */}
+      {/* pe viitor cand mai fac ceva experienta de freelance */}
       <Experience />
       <Skills />
       {/* <RecentWork /> */}
       {/* recent work .. dupa ce mai fac cate un proiect, sa am si githubu facut :) */}
 
-      <Showcase />
+      {/* <Showcase /> */}
+      {/* Dupa ce fac cateva proiecte blanao cu decizii arhitecturale nd shits. */}
       <Testimonials />
       <Footer />
     </>
