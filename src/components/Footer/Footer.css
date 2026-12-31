@@ -32,5 +32,25 @@
   .footer {
     flex-direction: column;
     align-items: stretch;
+    gap: 40px;
+    padding-block: 72px 56px;
+
+    /* photo on top, then the question and the answer as two even blocks */
+    h2 {
+      display: grid;
+      gap: 12px;
+      text-wrap: balance;
+    }
+
+    img {
+      order: -1;
+      width: 72px;
+      height: 72px;
+      margin: 0 0 12px;
+    }
+  }
+
+  .footer__together {
+    display: contents;
   }
 }

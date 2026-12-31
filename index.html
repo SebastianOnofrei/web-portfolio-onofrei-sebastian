@@ -7,6 +7,20 @@
     <title>web-portfolio-sebastian-onofrei</title>
   </head>
   <body>
+    <!-- Netlify reads this copy at deploy; the visible form is in ContactForm.jsx -->
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="_honey"
+      hidden
+    >
+      <input type="hidden" name="subject" />
+      <input name="_honey" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,30 +1,22 @@
 import { useState } from "react";
 import "./ContactForm.css";
 
-const TARGET = "586c9bf8e6dc67c25cd7811de816f5df";
-
+// Netlify Forms receives the messages. It finds the form by name through the
+// static copy in index.html, so a field added here has to be added there too.
 export default function ContactForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const data = new FormData(e.currentTarget);
     setStatus("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${TARGET}`, {
+      const res = await fetch("/", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          ...data,
-          _subject: "Mesaj nou de pe siteul personal",
-        }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString(),
       });
-      const json = await res.json();
-      if (!res.ok || String(json.success) !== "true")
-        throw new Error(json.message);
+      if (!res.ok) throw new Error(`Netlify answered ${res.status}`);
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -48,8 +40,14 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contactForm" onSubmit={onSubmit}>
+    <form className="contactForm" name="contact" onSubmit={onSubmit}>
       <h2>Let's build something cool together</h2>
+      <input type="hidden" name="form-name" value="contact" />
+      <input
+        type="hidden"
+        name="subject"
+        value="Mesaj nou de pe siteul personal"
+      />
       <input
         type="text"
         name="_honey"
