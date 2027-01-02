@@ -17,14 +17,14 @@
 export const aboutMe = [
   `Hi, I'm Sebastian. I'm a senior full-stack engineer, and I join teams that already have a product and need another experienced pair of hands.`,
 
-  `My whole career has been at IBM, Endava, Nagarro and Siemens, with projects for Lufthansa and Europa-Park. That's where I learned what good engineering looks like, and I bring the same standards to every team I join.`,
+  `My whole career has been at IBM, Endava, Nagarro and Siemens, with projects for Lufthansa and Europa-Park. That's where I developed my understanding of good engineering practices, and I value bringing that experience into collaborative work while adapting to each team's needs and ways fo working.`,
 
   `Most of my work has been on projects that were well underway when I arrived. I'm used to reading other people's code, asking a lot of questions in the first week and picking up tickets soon after.`,
 
-  `I work mainly with React, TypeScript, Node.js and GraphQL. Teams usually need me for new features, complex dashboards and forms, APIs, older code that needs modernising, or tests that were never written. I like to understand the business reason before I write the code, and I try to leave things in better shape than I found them.`,
+  `I work mainly with React, TypeScript, Node.js and GraphQL. Teams usually need me for new features, complex dashboards and forms, APIs, older code that needs modernising, or tests that were never written. I approach development with a clear understanding of business requirements, focusing on maintainability, code quality and continuous improvement. My goal is to deliver practical solutions while making existing systems more reliable and easier to work with.`,
   `At IBM, the team adopted Storybook, Atomic Design and frontend unit testing after I proposed them. I also led a migration that took builds from almost 4 minutes to about 45 seconds.`,
 
-  `I enjoy teaching too. I've mentored ten colleagues and taught frontend and backend to 30 university students.`,
+  `Alongside my engineering work, I value knowledge sharing and professional development. I mentored ten colleagues, supporting their technical growth and collaboration within teams. I also taught frontend and backend development to 30 university students.`,
 
   `I'm available for contract work, remote or hybrid. Tell me about your project and I'll tell you honestly if I'm the right person for it.`,
 ];
